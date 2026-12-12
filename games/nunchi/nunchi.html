@@ -1,0 +1,113 @@
+<link rel="stylesheet" href="./games/nunchi/nunchi.css">
+
+<div id="nunchi-stage">
+    <!-- 방장 전용 설정 바 (준비 / 결과 화면에서만 표시) -->
+    <div id="nunchi-host-bar">
+        <div class="nunchi-host-row">
+            <div class="nunchi-option-group">
+                <span class="nunchi-host-label">모드:</span>
+                <button type="button" class="nunchi-mode-btn is-active" data-mode="normal">🙋 기본 모드</button>
+                <button type="button" class="nunchi-mode-btn is-blind" data-mode="blind_double">🙈 블라인드 더블</button>
+            </div>
+
+            <div class="nunchi-option-group">
+                <span class="nunchi-host-label">난이도:</span>
+                <button type="button" class="nunchi-diff-btn" data-diff="easy">쉬움</button>
+                <button type="button" class="nunchi-diff-btn is-active" data-diff="normal">보통</button>
+                <button type="button" class="nunchi-diff-btn" data-diff="hard">어려움</button>
+            </div>
+        </div>
+
+        <div class="nunchi-host-row">
+            <label class="nunchi-toggle-label">
+                <input type="checkbox" id="nunchi-bomb-checkbox">
+                <span>💣 비밀 폭탄 숫자 (진행 중 비공개 · 밟으면 함께 당첨)</span>
+            </label>
+        </div>
+    </div>
+
+    <!-- 공통 상단 상태 바 -->
+    <div id="nunchi-header-bar">
+        <div class="nunchi-header-group">
+            <span id="nunchi-status-text">눈치 게임 준비 중...</span>
+            <span id="nunchi-rule-chips"></span>
+        </div>
+        <div class="nunchi-header-right">
+            <span id="nunchi-remain-badge">남은 인원: 0명</span>
+            <span id="nunchi-timer-badge">⏳ 15초</span>
+        </div>
+    </div>
+
+    <!-- 1단계: 준비 화면 -->
+    <div id="nunchi-phase-setup" class="nunchi-phase-box">
+        <div class="nunchi-setup-card">
+            <div class="nunchi-setup-icon">🙋</div>
+            <div id="nunchi-setup-title" class="nunchi-setup-title">기본 모드 · 난이도 보통</div>
+            <div id="nunchi-setup-sub" class="nunchi-setup-sub"></div>
+            <div id="nunchi-player-guide" class="nunchi-player-guide"></div>
+            <div id="nunchi-setup-wait" class="nunchi-setup-wait"></div>
+            <button type="button" id="nunchi-start-btn">🙋 라운드 시작!</button>
+        </div>
+    </div>
+
+    <!-- 2단계: 3초 예비 화면 -->
+    <div id="nunchi-phase-countdown" class="nunchi-phase-box">
+        <div class="nunchi-countdown-card">
+            <div class="nunchi-countdown-label">이번 라운드 규칙</div>
+            <div id="nunchi-countdown-mode">🙋 기본 모드</div>
+            <div id="nunchi-countdown-rules"></div>
+            <div id="nunchi-countdown-number">3</div>
+            <div class="nunchi-countdown-tip">곧 시작합니다! Space 키 또는 [외치기!] 버튼으로 외칠 수 있어요.</div>
+        </div>
+    </div>
+
+    <!-- 3단계: 실시간 눈치 진행 화면 -->
+    <div id="nunchi-phase-running" class="nunchi-phase-box">
+        <!-- 기본 모드 보드 -->
+        <div id="nunchi-normal-board">
+            <div id="nunchi-next-banner">다음 숫자: 1</div>
+            <div id="nunchi-shout-cards"></div>
+        </div>
+
+        <!-- 블라인드 더블 모드 보드 -->
+        <div id="nunchi-blind-board">
+            <div id="nunchi-blind-pulse-box">
+                <div class="nunchi-blind-icon">🙈</div>
+                <div id="nunchi-blind-status">블라인드 더블 진행 중</div>
+                <div id="nunchi-blind-sub">누가 몇 번을 외쳤는지 끝날 때까지 비공개입니다!</div>
+            </div>
+            <div id="nunchi-my-blind-progress">내 외침: 0 / 2회</div>
+        </div>
+
+        <!-- 공통 외치기 버튼 영역 -->
+        <div class="nunchi-action-area">
+            <button type="button" id="nunchi-shout-btn">🙋 외치기! (Space)</button>
+            <div id="nunchi-action-hint"></div>
+        </div>
+    </div>
+
+    <!-- 4단계: 결과 및 전체 복기 화면 -->
+    <div id="nunchi-phase-finished" class="nunchi-phase-box">
+        <div id="nunchi-result-banner"></div>
+
+        <!-- 당첨자 강조 카드 -->
+        <div id="nunchi-losers-section">
+            <div class="nunchi-section-title">이번 라운드 당첨자</div>
+            <div id="nunchi-losers-grid"></div>
+        </div>
+
+        <!-- 비밀 폭탄 공개 배지 -->
+        <div id="nunchi-bomb-reveal-box"></div>
+
+        <!-- 전체 외침 타임라인 복기 -->
+        <div id="nunchi-timeline-section">
+            <div class="nunchi-section-title">이번 라운드 외침 기록</div>
+            <div id="nunchi-timeline-list"></div>
+        </div>
+
+        <div id="nunchi-result-footer">
+            <span id="nunchi-result-footer-note"></span>
+            <button type="button" id="nunchi-next-round-btn">🙋 다음 라운드 시작</button>
+        </div>
+    </div>
+</div>

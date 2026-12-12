@@ -1,0 +1,1269 @@
+#juru-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    padding: 20px;
+    border-radius: 20px;
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-card);
+    min-height: 490px;
+    overflow: hidden;
+}
+
+/* 상단 상태 바 */
+#juru-header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    background-color: var(--bg-surface-2);
+    border: 1px solid var(--border-subtle);
+    padding: 11px 16px;
+    border-radius: 14px;
+    font-size: 0.9rem;
+    font-weight: 800;
+}
+
+.juru-header-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+#juru-mode-badge {
+    color: var(--tag-text);
+}
+
+#juru-pot-badge {
+    display: none;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    padding: 3px 11px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 800;
+}
+
+#juru-pot-badge.has-pot {
+    background-color: var(--warning-bg);
+    border-color: var(--warning-border);
+    color: var(--warning-text);
+}
+
+#juru-timer-badge {
+    display: none;
+    background-color: var(--accent);
+    color: var(--accent-text);
+    padding: 4px 13px;
+    border-radius: 999px;
+    font-size: 0.86rem;
+    font-weight: 800;
+}
+
+#juru-timer-badge.is-urgent {
+    background-color: #dc2626;
+    color: #ffffff;
+}
+
+.juru-phase-box {
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* === 1단계: IFboard 스타일 세팅 화면 === */
+#juru-setup-host {
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#juru-setup-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    background-color: var(--bg-surface-2);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 12px 14px;
+}
+
+.juru-setup-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.juru-size-group,
+.juru-lap-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.juru-lap-label {
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    font-weight: 800;
+    margin-right: 2px;
+}
+
+.juru-size-btn,
+.juru-lap-btn {
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    border: 1px solid var(--border-subtle);
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    cursor: pointer;
+    margin: 0;
+}
+
+.juru-size-btn:hover,
+.juru-lap-btn:hover {
+    background-color: var(--bg-surface-3);
+}
+
+.juru-size-btn.is-active,
+.juru-lap-btn.is-active {
+    background-color: var(--accent);
+    border-color: var(--accent-border);
+    color: var(--accent-text);
+}
+
+.juru-tool-btn {
+    background-color: var(--bg-surface);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-subtle);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin: 0;
+}
+
+.juru-tool-btn:hover {
+    background-color: var(--bg-surface-3);
+    color: var(--text-primary);
+}
+
+/* 좌/우 2단 카드 영역 */
+#juru-ifboard-split {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 12px;
+    align-items: stretch;
+}
+
+.juru-zone-panel {
+    background-color: var(--bg-surface-2);
+    border: 1.5px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 290px;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.juru-zone-panel.is-drag-over {
+    border-color: var(--accent-border);
+    border-style: dashed;
+    background-color: var(--accent-soft);
+}
+
+.juru-zone-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 8px;
+}
+
+.juru-zone-title {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.juru-zone-sub {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+}
+
+#juru-open-custom-btn {
+    background-color: var(--accent);
+    color: var(--accent-text);
+    border: none;
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+    margin: 0;
+    white-space: nowrap;
+}
+
+#juru-open-custom-btn:hover {
+    background-color: var(--accent-hover);
+}
+
+#juru-custom-form {
+    display: none;
+    flex-direction: column;
+    gap: 7px;
+    background-color: var(--bg-surface);
+    border: 1.5px solid var(--accent-border);
+    border-radius: 12px;
+    padding: 11px;
+}
+
+.juru-custom-input {
+    width: 100%;
+    background-color: var(--bg-input);
+    color: var(--text-primary);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 7px 10px;
+    font-size: 0.85rem;
+    box-sizing: border-box;
+    margin: 0;
+}
+
+.juru-custom-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+    margin-top: 2px;
+}
+
+#juru-custom-cancel-btn {
+    background-color: var(--bg-surface-2);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-subtle);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin: 0;
+}
+
+#juru-custom-add-btn {
+    background: var(--glow-bg);
+    color: var(--glow-text);
+    border: none;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+    margin: 0;
+}
+
+.juru-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+    gap: 8px;
+    align-content: start;
+    flex: 1;
+}
+
+.juru-setup-card {
+    position: relative;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 10px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    text-align: center;
+    cursor: grab;
+    user-select: none;
+    transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.juru-setup-card:hover {
+    border-color: var(--accent-border);
+    transform: translateY(-1px);
+}
+
+.juru-setup-card.is-dragging {
+    opacity: 0.45;
+    cursor: grabbing;
+}
+
+.juru-setup-card.is-fixed {
+    background-color: var(--bg-surface-3);
+    border-color: var(--border-subtle);
+    cursor: default;
+}
+
+.juru-setup-card.is-fixed:hover {
+    border-color: var(--border-subtle);
+    transform: none;
+}
+
+.juru-card-title {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1.25;
+    word-break: keep-all;
+}
+
+.juru-card-badge {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    background-color: var(--bg-surface-2);
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+.juru-card-badge.is-corner {
+    background-color: var(--warning-bg);
+    color: var(--warning-text);
+}
+
+.juru-card-badge.is-custom {
+    background-color: var(--tag-bg);
+    color: var(--tag-text);
+}
+
+.juru-qty-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    padding-top: 5px;
+    border-top: 1px solid var(--border-subtle);
+}
+
+.juru-qty-btn {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    margin: 0;
+    border-radius: 7px;
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-surface-2);
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    font-weight: 900;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.juru-qty-btn:hover {
+    background-color: var(--bg-surface-3);
+}
+
+.juru-qty-val {
+    min-width: 22px;
+    font-size: 0.86rem;
+    font-weight: 900;
+    color: var(--tag-text);
+}
+
+.juru-card-del-btn {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: transparent;
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    font-weight: 800;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.juru-card-del-btn:hover {
+    color: var(--danger-text);
+    background-color: var(--danger-bg);
+}
+
+.juru-empty-hint {
+    grid-column: 1 / -1;
+    color: var(--text-muted);
+    font-size: 0.84rem;
+    text-align: center;
+    padding: 28px 8px;
+    white-space: pre-line;
+}
+
+#juru-setup-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 6px;
+}
+
+#juru-setup-footer-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;
+}
+
+#juru-count-pill {
+    background-color: var(--bg-surface-2);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    padding: 8px 15px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 800;
+}
+
+#juru-count-pill.is-exact {
+    background-color: var(--success-bg);
+    border-color: var(--success-border);
+    color: var(--success-text);
+}
+
+#juru-count-pill.is-under {
+    background-color: var(--warning-bg);
+    border-color: var(--warning-border);
+    color: var(--warning-text);
+}
+
+#juru-count-pill.is-over {
+    background-color: var(--danger-bg);
+    border-color: var(--danger-border);
+    color: var(--danger-text);
+}
+
+#juru-start-btn {
+    background: var(--glow-bg);
+    color: var(--glow-text);
+    border: none;
+    padding: 12px 28px;
+    border-radius: 999px;
+    font-size: 0.98rem;
+    font-weight: 800;
+    box-shadow: 0 8px 22px var(--glow-shadow);
+    cursor: pointer;
+    margin: 0;
+}
+
+#juru-start-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    filter: brightness(1.05);
+}
+
+#juru-start-btn:disabled {
+    background: var(--bg-surface-2);
+    color: var(--text-muted);
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+#juru-soft-toast {
+    display: none;
+    align-items: center;
+    background-color: var(--warning-bg);
+    color: var(--warning-text);
+    border: 1px solid var(--warning-border);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 0.84rem;
+    font-weight: 800;
+}
+
+#juru-soft-toast.is-over {
+    background-color: var(--danger-bg);
+    color: var(--danger-text);
+    border-color: var(--danger-border);
+}
+
+#juru-setup-waiting {
+    background-color: var(--bg-surface-2);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 40px 20px;
+    text-align: center;
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.juru-waiting-title {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.juru-waiting-sub {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+}
+
+/* === 2단계: 실제 보드판 === */
+.juru-board-grid {
+    display: grid;
+    gap: 6px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.juru-tile {
+    position: relative;
+    min-height: 76px;
+    padding: 6px 5px;
+    border-radius: 12px;
+    background-color: var(--bg-surface-2);
+    border: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    box-sizing: border-box;
+    overflow: visible;
+    transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.juru-board-grid.is-large-board .juru-tile {
+    min-height: 68px;
+    padding: 5px 4px;
+}
+
+.juru-tile.is-corner {
+    background-color: var(--bg-surface-3);
+    border-color: var(--border-strong);
+}
+
+.juru-tile.is-step-trail {
+    background-color: var(--accent-soft);
+    border: 2px solid var(--accent-border);
+    box-shadow: 0 0 12px var(--accent-soft);
+    z-index: 2;
+}
+
+.juru-tile.is-warp-flash {
+    background-color: rgba(168, 85, 247, 0.24);
+    border: 2px solid #c084fc;
+    box-shadow: 0 0 16px rgba(192, 132, 252, 0.55);
+    z-index: 3;
+}
+
+.juru-tile.is-active-tile {
+    background-color: var(--warning-bg);
+    border: 2px solid #f59e0b;
+    box-shadow: 0 0 14px rgba(245, 158, 11, 0.45);
+    z-index: 2;
+}
+
+.juru-tile-num {
+    position: absolute;
+    top: 3px;
+    left: 6px;
+    font-size: 0.66rem;
+    color: var(--text-muted);
+    font-weight: 800;
+}
+
+.juru-tile-title {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1.25;
+    margin-top: 8px;
+    word-break: keep-all;
+}
+
+.juru-board-grid.is-large-board .juru-tile-title {
+    font-size: 0.72rem;
+}
+
+.juru-tokens-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 3px;
+    width: 100%;
+    min-height: 28px;
+    margin-top: 4px;
+}
+
+.juru-token {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid var(--bg-surface);
+    color: var(--bg-surface);
+    font-size: 0.64rem;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    line-height: 1;
+    flex-shrink: 0;
+    opacity: 0.78;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.juru-tokens-wrap.is-crowded .juru-token {
+    width: 19px;
+    height: 19px;
+    font-size: 0.56rem;
+    border-width: 1.5px;
+}
+
+.juru-token.is-turn {
+    width: 28px;
+    height: 28px;
+    font-size: 0.72rem;
+    border: 2.5px solid #ffffff;
+    opacity: 1;
+    z-index: 4;
+    animation: juruTurnPulse 1.15s infinite ease-in-out;
+}
+
+.juru-tokens-wrap.is-crowded .juru-token.is-turn {
+    width: 25px;
+    height: 25px;
+    font-size: 0.66rem;
+}
+
+.juru-token.is-stepping {
+    width: 30px;
+    height: 30px;
+    font-size: 0.74rem;
+    border: 3px solid #ffffff;
+    opacity: 1;
+    z-index: 5;
+    box-shadow: 0 0 0 3px var(--accent-border), 0 6px 14px rgba(0, 0, 0, 0.55);
+    animation: juruTokenHop 0.17s ease-out;
+}
+
+@keyframes juruTurnPulse {
+    0%, 100% {
+        transform: scale(1.06);
+        box-shadow: 0 0 0 2px #f59e0b, 0 0 12px rgba(245, 158, 11, 0.7);
+    }
+    50% {
+        transform: scale(1.18);
+        box-shadow: 0 0 0 4px #f59e0b, 0 0 18px rgba(245, 158, 11, 0.95);
+    }
+}
+
+@keyframes juruTokenHop {
+    0% { transform: translateY(-7px) scale(1.25); }
+    100% { transform: translateY(0) scale(1.08); }
+}
+
+/* 보드 중앙 영역 */
+.juru-board-center {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+#juru-skip-notice {
+    display: none;
+    font-size: 0.82rem;
+    color: var(--warning-text);
+    background-color: var(--warning-bg);
+    border: 1px solid var(--warning-border);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-weight: 800;
+}
+
+#juru-center-turn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 1.04rem;
+    font-weight: 900;
+    color: var(--text-primary);
+}
+
+#juru-mission-card {
+    width: 100%;
+    max-width: 350px;
+    background-color: var(--bg-surface-2);
+    border: 1.5px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    box-sizing: border-box;
+}
+
+#juru-mission-card.is-pot-hit {
+    background-color: var(--danger-bg);
+    border: 2px solid #ef4444;
+}
+
+#juru-mission-card.is-extra {
+    border: 2px solid var(--accent-border);
+    background-color: var(--accent-soft);
+}
+
+#juru-mission-trail {
+    font-size: 0.8rem;
+    color: var(--tag-text);
+    font-weight: 800;
+}
+
+#juru-mission-title {
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: var(--text-primary);
+}
+
+#juru-mission-shots-badge {
+    display: none;
+    align-self: center;
+    background-color: #dc2626;
+    border: 2px solid #fde047;
+    color: #ffffff;
+    padding: 5px 16px;
+    border-radius: 999px;
+    font-size: 1.1rem;
+    font-weight: 900;
+    margin: 2px 0;
+    box-shadow: 0 0 14px rgba(220, 38, 38, 0.45);
+}
+
+#juru-mission-shots-badge.is-lucky {
+    background-color: var(--success-bg);
+    border-color: var(--success-border);
+    color: var(--success-text);
+    box-shadow: none;
+}
+
+#juru-mission-desc {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.44;
+}
+
+#juru-main-action-btn {
+    background: var(--glow-bg);
+    color: var(--glow-text);
+    border: none;
+    padding: 12px 28px;
+    border-radius: 999px;
+    font-size: 1rem;
+    font-weight: 900;
+    box-shadow: 0 6px 18px var(--glow-shadow);
+    cursor: pointer;
+    margin: 4px 0 0 0;
+    min-width: 196px;
+}
+
+#juru-main-action-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    filter: brightness(1.05);
+}
+
+#juru-main-action-btn.is-complete-btn {
+    background: linear-gradient(135deg, #16a34a, #22c55e);
+    color: #ffffff;
+    box-shadow: 0 6px 18px rgba(22, 163, 74, 0.35);
+}
+
+#juru-main-action-btn.is-extra-btn {
+    background: linear-gradient(135deg, #d97706, #f59e0b);
+    color: #ffffff;
+    box-shadow: 0 6px 18px rgba(217, 119, 6, 0.38);
+}
+
+#juru-main-action-btn:disabled {
+    background: var(--bg-surface-2);
+    color: var(--text-muted);
+    border: 1px solid var(--border-subtle);
+    box-shadow: none;
+    cursor: default;
+}
+
+/* 보드 하단: 참가자 색상 범례 & 진행 순서 */
+#juru-order-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px 6px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-subtle);
+}
+
+.juru-order-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+}
+
+.juru-order-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background-color: var(--bg-surface-2);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    font-size: 0.84rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.juru-order-pill.is-me {
+    background-color: var(--me-bg);
+    border-color: var(--me-border);
+    color: var(--me-text);
+}
+
+.juru-order-pill.is-turn {
+    background-color: #f59e0b;
+    border-color: #fef08a;
+    color: #0f172a;
+    font-weight: 900;
+    box-shadow: 0 0 12px rgba(245, 158, 11, 0.5);
+}
+
+.juru-order-pill.is-island {
+    opacity: 0.45;
+    color: var(--text-muted);
+    border-style: dashed;
+    border-color: var(--border-subtle);
+    filter: grayscale(45%);
+}
+
+.juru-color-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1.5px solid var(--bg-surface);
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.juru-order-arrow {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    font-weight: 800;
+}
+
+/* 주사위 굴림 반투명 오버레이 (집중 스포트라이트 유지) */
+#juru-roll-overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(9, 15, 30, 0.78);
+    backdrop-filter: blur(3px);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    z-index: 25;
+}
+
+#juru-overlay-die {
+    width: 108px;
+    height: 108px;
+    background-color: #ffffff;
+    border: 4px solid #e2e8f0;
+    border-radius: 22px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    padding: 15px;
+    gap: 6px;
+    box-sizing: border-box;
+}
+
+#juru-overlay-die.is-tumbling {
+    animation: juruDieTumble 0.16s infinite alternate ease-in-out;
+}
+
+#juru-overlay-die.is-landed {
+    animation: juruDiePop 0.25s ease-out;
+}
+
+@keyframes juruDieTumble {
+    0% { transform: rotate(-14deg) scale(0.95); }
+    100% { transform: rotate(14deg) scale(1.06); }
+}
+
+@keyframes juruDiePop {
+    0% { transform: scale(1.24); }
+    100% { transform: scale(1); }
+}
+
+.juru-pip-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.juru-pip {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background-color: #0f172a;
+}
+
+.juru-pip.is-red {
+    background-color: #dc2626;
+    width: 23px;
+    height: 23px;
+}
+
+#juru-overlay-caption {
+    font-size: 1.06rem;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+/* 3단계: 완주 순위표 화면 */
+#juru-result-summary {
+    text-align: center;
+    background-color: var(--bg-surface-2);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 15px;
+    font-weight: 800;
+    font-size: 1.06rem;
+    color: var(--text-primary);
+}
+
+#juru-ranking-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.juru-rank-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--bg-surface-2);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 11px 16px;
+    font-size: 0.95rem;
+}
+
+.juru-rank-row.is-top {
+    padding: 18px 20px;
+    font-size: 1.24rem;
+    font-weight: 900;
+    background-color: var(--accent-soft);
+    border: 2px solid var(--accent-border);
+}
+
+.juru-rank-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.juru-rank-num {
+    min-width: 34px;
+    font-weight: 900;
+    color: var(--tag-text);
+}
+
+.juru-rank-progress {
+    font-weight: 700;
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+}
+
+#juru-result-footer {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 8px;
+}
+
+#juru-new-game-btn {
+    display: none;
+    background: var(--glow-bg);
+    color: var(--glow-text);
+    border: none;
+    padding: 11px 26px;
+    border-radius: 999px;
+    font-weight: 800;
+    box-shadow: 0 6px 18px var(--glow-shadow);
+    cursor: pointer;
+    margin: 0;
+}
+
+#juru-new-game-btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.05);
+}
+
+/* 음주 알림 & 지목 프로필 선택 팝업 */
+#juru-mission-popup {
+    position: absolute;
+    inset: 0;
+    background-color: var(--bg-overlay);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 22;
+    box-sizing: border-box;
+}
+
+#juru-popup-card {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    max-height: 88%;
+    overflow-y: auto;
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    border: 2px solid var(--warning-border);
+    border-radius: 24px;
+    padding: 24px 22px 20px;
+    box-shadow: var(--shadow-modal);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 11px;
+    text-align: center;
+    box-sizing: border-box;
+    animation: juruPopupIn 0.2s ease-out;
+}
+
+@keyframes juruPopupIn {
+    0% { transform: scale(0.92); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+#juru-popup-card.is-pot-hit {
+    background: linear-gradient(180deg, #7f1d1d 0%, #450a0a 100%);
+    color: #ffffff;
+    border: 3px solid #f59e0b;
+    box-shadow: 0 0 32px rgba(245, 158, 11, 0.5);
+}
+
+#juru-popup-card.is-pot-hit #juru-popup-title {
+    color: #ffffff;
+}
+
+#juru-popup-card.is-pot-hit #juru-popup-desc,
+#juru-popup-card.is-pot-hit #juru-popup-hint {
+    color: #fecaca;
+}
+
+#juru-popup-card.is-pot-hit #juru-popup-badge {
+    background-color: rgba(15, 23, 42, 0.55);
+    border-color: #fde047;
+    color: #fef08a;
+}
+
+#juru-popup-card.is-lucky {
+    border: 2px solid var(--success-border);
+    box-shadow: var(--shadow-modal);
+}
+
+#juru-popup-card.is-pick,
+#juru-popup-card.is-controller {
+    border: 2px solid var(--accent-border);
+}
+
+#juru-popup-close-x {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    background: transparent;
+    color: var(--text-muted);
+    border: none;
+    font-size: 1.1rem;
+    font-weight: 800;
+    padding: 4px 8px;
+    border-radius: 8px;
+    margin: 0;
+    cursor: pointer;
+}
+
+#juru-popup-close-x:hover {
+    background-color: var(--bg-surface-2);
+    color: var(--text-primary);
+}
+
+#juru-popup-card.is-pot-hit #juru-popup-close-x {
+    color: #fecaca;
+}
+
+#juru-popup-badge {
+    background-color: var(--tag-bg);
+    border: 1px solid var(--border-subtle);
+    color: var(--tag-text);
+    padding: 4px 13px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 800;
+}
+
+#juru-popup-shots {
+    display: none;
+    font-size: 1.85rem;
+    font-weight: 900;
+    color: #dc2626;
+    line-height: 1.15;
+    padding: 7px 20px;
+    border-radius: 14px;
+    background-color: var(--danger-bg);
+    border: 2px solid var(--danger-border);
+}
+
+#juru-popup-card.is-pot-hit #juru-popup-shots {
+    font-size: 2.15rem;
+    color: #fef08a;
+    background-color: #b91c1c;
+    border-color: #fde047;
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.55);
+}
+
+#juru-popup-card.is-lucky #juru-popup-shots {
+    font-size: 1.5rem;
+    color: var(--success-text);
+    background-color: var(--success-bg);
+    border-color: var(--success-border);
+}
+
+#juru-popup-title {
+    font-size: 1.28rem;
+    font-weight: 900;
+    color: var(--text-primary);
+    word-break: keep-all;
+}
+
+#juru-popup-desc {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.48;
+    word-break: keep-all;
+}
+
+/* 지목 한 잔: 참가자 프로필 버튼 그리드 */
+#juru-popup-pick-grid {
+    display: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    margin-top: 6px;
+}
+
+.juru-pick-profile-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--bg-surface-2);
+    color: var(--text-primary);
+    border: 1.5px solid var(--border-subtle);
+    border-radius: 999px;
+    padding: 8px 15px;
+    font-size: 0.9rem;
+    font-weight: 800;
+    cursor: pointer;
+    margin: 0;
+    transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.juru-pick-profile-btn:hover {
+    background-color: var(--accent-soft);
+    border-color: var(--accent-border);
+    transform: translateY(-1px);
+}
+
+#juru-popup-actions {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: 6px;
+}
+
+#juru-popup-primary-btn {
+    width: 100%;
+    max-width: 260px;
+    background: var(--glow-bg);
+    color: var(--glow-text);
+    border: none;
+    padding: 12px 22px;
+    border-radius: 999px;
+    font-size: 0.98rem;
+    font-weight: 900;
+    box-shadow: 0 6px 18px var(--glow-shadow);
+    cursor: pointer;
+    margin: 0;
+}
+
+#juru-popup-primary-btn.is-extra-btn {
+    background: linear-gradient(135deg, #d97706, #f59e0b);
+    color: #ffffff;
+    box-shadow: 0 6px 18px rgba(217, 119, 6, 0.35);
+}
+
+#juru-popup-primary-btn.is-dismiss-btn {
+    background: var(--bg-surface-2);
+    color: var(--text-primary);
+    border: 1px solid var(--border-subtle);
+    box-shadow: none;
+}
+
+#juru-popup-primary-btn:hover {
+    filter: brightness(1.06);
+}
+
+#juru-popup-hint {
+    display: none;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.38;
+}

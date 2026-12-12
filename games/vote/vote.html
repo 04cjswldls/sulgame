@@ -1,0 +1,97 @@
+<link rel="stylesheet" href="./games/vote/vote.css">
+
+<div id="vote-stage">
+    <!-- 방장 전용 설정 1줄 바 -->
+    <div id="vote-host-bar">
+        <label>
+            ⚙️ 투표시간:
+            <select id="vote-time-limit-select">
+                <option value="10">10초</option>
+                <option value="20">20초</option>
+                <option value="30">30초</option>
+                <option value="60">60초</option>
+            </select>
+        </label>
+
+        <label>
+            출제규칙:
+            <select id="vote-selector-rule-select">
+                <option value="winner">당첨자 중 랜덤</option>
+                <option value="order">순서대로 돌아가기</option>
+                <option value="host">방장이 직접 지목</option>
+            </select>
+        </label>
+
+        <span id="vote-pending-settings-note">※ 다음 라운드부터 적용</span>
+    </div>
+
+    <!-- 공통 상단 상태 바 -->
+    <div id="vote-header-bar">
+        <span id="vote-status-text">투표 게임 준비 중...</span>
+        <span id="vote-timer-badge">⏳ 20초</span>
+    </div>
+
+    <!-- 1단계: 질문 출제 -->
+    <div id="vote-phase-writing" class="vote-phase-box">
+        <div id="vote-writer-form">
+            <div class="vote-mode-tabs">
+                <button type="button" id="tab-balance-btn" class="vote-mode-tab is-active">⚖️ 소수결 밸런스</button>
+                <button type="button" id="tab-target-btn" class="vote-mode-tab">🎯 인물 지목</button>
+            </div>
+
+            <div class="vote-editor-panel">
+                <div class="vote-editor-header">
+                    <span id="vote-editor-guide">선택지 A와 B를 입력하세요</span>
+                    <button type="button" id="random-question-btn" class="vote-sub-btn">🎲 랜덤 질문</button>
+                </div>
+
+                <!-- 밸런스 입력창 -->
+                <div id="vote-balance-inputs" class="vote-inputs-stack">
+                    <div class="vote-field">
+                        <span class="vote-field-tag is-a">A</span>
+                        <input type="text" id="balance-option-a" placeholder="선택지 A 입력 (예: 평생 탄산 금지)">
+                    </div>
+                    <div class="vote-field">
+                        <span class="vote-field-tag is-b">B</span>
+                        <input type="text" id="balance-option-b" placeholder="선택지 B 입력 (예: 평생 라면 금지)">
+                    </div>
+                </div>
+
+                <!-- 인물 지목 입력창 -->
+                <div id="vote-target-inputs" class="vote-inputs-stack">
+                    <div class="vote-field">
+                        <span class="vote-field-tag is-q">Q</span>
+                        <input type="text" id="target-question-input" placeholder="질문 입력 (예: 제일 먼저 취할 것 같은 사람?)">
+                    </div>
+                </div>
+
+                <div class="vote-action-row">
+                    <button type="button" id="pass-questioner-btn" class="vote-ghost-btn">출제 넘기기</button>
+                    <button type="button" id="start-voting-btn" class="vote-primary-btn">🗳️ 투표 시작</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="vote-waiting-writer"></div>
+    </div>
+
+    <!-- 2단계: 투표 진행 -->
+    <div id="vote-phase-voting" class="vote-phase-box">
+        <div id="vote-question-display"></div>
+        <div id="vote-options-grid"></div>
+        <div id="vote-my-status"></div>
+    </div>
+
+    <!-- 3단계: 결과 공개 -->
+    <div id="vote-phase-result" class="vote-phase-box">
+        <div id="vote-result-question"></div>
+        <div id="vote-result-headline"></div>
+        <div id="vote-result-body"></div>
+        <div id="vote-autosleep-notice"></div>
+
+        <div id="vote-next-round-bar">
+            <div id="vote-next-questioner-area"></div>
+            <button type="button" id="vote-next-round-btn">다음 라운드 시작</button>
+        </div>
+    </div>
+</div>

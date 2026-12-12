@@ -1,0 +1,114 @@
+<link rel="stylesheet" href="./games/jurumable/jurumable.css">
+
+<div id="juru-stage">
+    <!-- 상단 공통 바 -->
+    <div id="juru-header-bar">
+        <div class="juru-header-group">
+            <span id="juru-mode-badge">🎲 주루마블 준비 중...</span>
+            <span id="juru-pot-badge">🍾 적립 술: 0잔</span>
+        </div>
+        <span id="juru-timer-badge">⏳ 20초</span>
+    </div>
+
+    <!-- 1단계: IFboard 스타일 세팅 화면 -->
+    <div id="juru-phase-setup" class="juru-phase-box">
+        <div id="juru-setup-host">
+            <div id="juru-setup-topbar">
+                <div class="juru-setup-controls">
+                    <div class="juru-lap-group">
+                        <span class="juru-lap-label">종료 조건:</span>
+                        <button type="button" class="juru-lap-btn" data-laps="1">1바퀴</button>
+                        <button type="button" class="juru-lap-btn is-active" data-laps="2">2바퀴</button>
+                        <button type="button" class="juru-lap-btn" data-laps="3">3바퀴</button>
+                        <button type="button" class="juru-lap-btn" data-laps="0">무한 루프</button>
+                    </div>
+                    <div id="juru-size-group" class="juru-size-group"></div>
+                </div>
+                <button type="button" id="juru-reset-btn" class="juru-tool-btn">↺ 기본 구성</button>
+            </div>
+
+            <!-- 좌: 보드판에 들어갈 칸 / 우: 제외한 칸 + 직접 만들기 -->
+            <div id="juru-ifboard-split">
+                <div id="juru-active-zone" class="juru-zone-panel">
+                    <div class="juru-zone-header">
+                        <span class="juru-zone-title">📌 보드판에 들어갈 칸</span>
+                        <span class="juru-zone-sub">드래그 또는 클릭해 제외</span>
+                    </div>
+                    <div id="juru-active-cards" class="juru-cards-grid"></div>
+                </div>
+
+                <div id="juru-pool-zone" class="juru-zone-panel">
+                    <div class="juru-zone-header">
+                        <div>
+                            <div class="juru-zone-title">📦 보관함 (제외된 칸)</div>
+                            <div class="juru-zone-sub">드래그 또는 클릭해 추가</div>
+                        </div>
+                        <button type="button" id="juru-open-custom-btn">+ 직접 만들기</button>
+                    </div>
+
+                    <div id="juru-custom-form">
+                        <input type="text" id="juru-custom-title" class="juru-custom-input" maxlength="14" placeholder="칸 이름 (예: 🎤 노래 1절)">
+                        <input type="text" id="juru-custom-desc" class="juru-custom-input" maxlength="60" placeholder="상세 설명 (비우면 이름과 동일)">
+                        <div class="juru-custom-form-actions">
+                            <button type="button" id="juru-custom-cancel-btn">취소</button>
+                            <button type="button" id="juru-custom-add-btn">카드 추가</button>
+                        </div>
+                    </div>
+
+                    <div id="juru-pool-cards" class="juru-cards-grid"></div>
+                </div>
+            </div>
+
+            <!-- 하단: 상시 안내 배지 + (현재 칸 / 칸 제한) + 게임 시작 버튼 -->
+            <div id="juru-setup-footer">
+                <div id="juru-soft-toast"></div>
+                <div id="juru-setup-footer-right">
+                    <span id="juru-count-pill">20 / 20칸</span>
+                    <button type="button" id="juru-start-btn">🎲 순서 섞고 게임 시작!</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="juru-setup-waiting">
+            <div class="juru-waiting-title">👀 방장이 주루마블 보드판을 구성하고 있습니다...</div>
+            <div class="juru-waiting-sub">시작하면 각자 고유 색상 말이 배정되고 순서가 랜덤으로 섞입니다.</div>
+        </div>
+    </div>
+
+    <!-- 2단계: 실제 보드판 진행 화면 -->
+    <div id="juru-phase-playing" class="juru-phase-box">
+        <div id="juru-play-board" class="juru-board-grid"></div>
+        <div id="juru-order-bar"></div>
+    </div>
+
+    <!-- 3단계: 완주 순위표 화면 -->
+    <div id="juru-phase-finished" class="juru-phase-box">
+        <div id="juru-result-summary"></div>
+        <div id="juru-ranking-list"></div>
+        <div id="juru-result-footer">
+            <button type="button" id="juru-new-game-btn">새 판 설정하기</button>
+        </div>
+    </div>
+
+    <!-- 음주 알림 & 지목 프로필 선택 공통 팝업 -->
+    <div id="juru-mission-popup">
+        <div id="juru-popup-card">
+            <button type="button" id="juru-popup-close-x" aria-label="닫기">✕</button>
+            <div id="juru-popup-badge"></div>
+            <div id="juru-popup-shots"></div>
+            <div id="juru-popup-title"></div>
+            <div id="juru-popup-desc"></div>
+            <div id="juru-popup-pick-grid"></div>
+            <div id="juru-popup-actions">
+                <button type="button" id="juru-popup-primary-btn"></button>
+            </div>
+            <div id="juru-popup-hint"></div>
+        </div>
+    </div>
+
+    <!-- 주사위 굴림 반투명 오버레이 -->
+    <div id="juru-roll-overlay">
+        <div id="juru-overlay-die"></div>
+        <div id="juru-overlay-caption"></div>
+    </div>
+</div>

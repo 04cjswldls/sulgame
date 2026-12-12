@@ -1,0 +1,24 @@
+<link rel="stylesheet" href="./games/random/random.css">
+
+<div id="random-stage">
+    <!-- 몰카 모드일 때 일반 참가자에게만 은밀히 표시 -->
+    <div id="random-prank-banner">
+        🤫 <strong>랜덤하게 발생하는 방장 몰카 모드입니다.</strong> 방장 카드의 뒷면이 투시됩니다. (방장 화면은 평범하게 보여요)
+    </div>
+
+    <!-- 현재 진행 상태 안내 -->
+    <div id="random-status-bar">카드를 섞을 준비가 되었습니다.</div>
+
+    <!-- 야바위 카드 테이블 -->
+    <div id="yabawi-card-grid"></div>
+
+    <!-- 하단 컨트롤 영역 -->
+    <div id="random-controls">
+        <label class="random-exclude-label">
+            <input type="checkbox" id="exclude-last-winner-checkbox">
+            <span>직전 당첨자 제외</span>
+        </label>
+
+        <button id="random-shuffle-btn">카드 섞기</button>
+    </div>
+</div>

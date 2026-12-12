@@ -1,0 +1,228 @@
+#random-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    border: 1px solid var(--border-subtle);
+    padding: 22px;
+    border-radius: 20px;
+    box-shadow: var(--shadow-card);
+    min-height: 390px;
+}
+
+#random-prank-banner {
+    display: none;
+    background-color: var(--danger-bg);
+    border: 1px solid var(--danger-border);
+    color: var(--danger-text);
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+#random-status-bar {
+    background-color: var(--bg-surface-2);
+    color: var(--text-primary);
+    border: 1px solid var(--border-subtle);
+    padding: 13px 16px;
+    border-radius: 14px;
+    text-align: center;
+    font-size: 1.06rem;
+    font-weight: 800;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+#random-status-bar.is-my-penalty {
+    background-color: #dc2626;
+    border-color: #fca5a5;
+    color: #ffffff;
+    box-shadow: 0 6px 20px rgba(220, 38, 38, 0.35);
+}
+
+#yabawi-card-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    min-height: 216px;
+    padding: 16px 8px;
+    position: relative;
+}
+
+/* 바깥 슬롯: 중앙 모이기/섞기 이동(translate) 담당 */
+.yabawi-card-slot {
+    width: 106px;
+    height: 142px;
+    perspective: 800px;
+    position: relative;
+    transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.yabawi-card-slot.is-clickable {
+    cursor: pointer;
+}
+
+.yabawi-card-slot.is-clickable:hover .yabawi-card-inner {
+    box-shadow: 0 0 18px var(--glow-shadow);
+    transform: translateY(-2px);
+}
+
+.yabawi-card-slot.is-clickable:hover .yabawi-card-inner.is-face-down {
+    transform: rotateY(180deg) translateY(-2px);
+}
+
+/* 안쪽 카드: 앞면/뒷면 3D 뒤집기(rotateY) 담당 */
+.yabawi-card-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.45s ease, box-shadow 0.2s ease;
+    border-radius: 14px;
+}
+
+.yabawi-card-inner.is-face-down {
+    transform: rotateY(180deg);
+}
+
+.card-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    box-sizing: border-box;
+    user-select: none;
+    text-align: center;
+    word-break: keep-all;
+}
+
+/* 카드 앞면 (닉네임 표시) */
+.card-front {
+    background: linear-gradient(145deg, #ffffff, #eef2f7);
+    color: #0f172a;
+    border: 2.5px solid var(--border-strong);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.16);
+    font-weight: 800;
+    font-size: 1.02rem;
+}
+
+.yabawi-card-slot.is-winner .card-front {
+    background: linear-gradient(145deg, #fef08a, #facc15);
+    border: 3.5px solid #dc2626;
+    color: #991b1b;
+    box-shadow: 0 0 20px rgba(250, 204, 21, 0.72);
+}
+
+/* 카드 뒷면 */
+.card-back {
+    transform: rotateY(180deg);
+    background: repeating-linear-gradient(
+        45deg,
+        var(--bg-surface-2),
+        var(--bg-surface-2) 10px,
+        var(--bg-surface-3) 10px,
+        var(--bg-surface-3) 20px
+    );
+    color: var(--text-primary);
+    border: 2.5px solid var(--accent-border);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+    overflow: hidden;
+}
+
+.card-back-icon {
+    font-size: 2rem;
+    opacity: 0.9;
+}
+
+/* 몰카 모드: 방장 카드 뒷면 투시 효과 (일반 참가자 전용) */
+.card-back.xray-peek {
+    border: 3px dashed #f87171;
+    box-shadow: 0 0 16px rgba(239, 68, 68, 0.65);
+}
+
+.card-back .xray-label {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background-color: rgba(15, 23, 42, 0.72);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    color: #fecaca;
+    font-weight: 800;
+    font-size: 0.92rem;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+
+.card-back.xray-peek .xray-label {
+    display: flex;
+}
+
+#random-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-subtle);
+}
+
+.random-exclude-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    margin: 0;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+}
+
+#exclude-last-winner-checkbox {
+    margin: 0;
+    accent-color: var(--accent-border);
+}
+
+#random-shuffle-btn {
+    background: var(--glow-bg);
+    color: var(--glow-text);
+    border: none;
+    padding: 11px 26px;
+    border-radius: 999px;
+    font-size: 0.96rem;
+    font-weight: 800;
+    box-shadow: 0 6px 18px var(--glow-shadow);
+    cursor: pointer;
+    margin: 0;
+}
+
+#random-shuffle-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    filter: brightness(1.05);
+}
+
+#random-shuffle-btn:disabled {
+    background: var(--bg-surface-2);
+    color: var(--text-muted);
+    box-shadow: none;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.random-history-empty {
+    list-style-type: none;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+}

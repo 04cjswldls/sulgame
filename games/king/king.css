@@ -1,0 +1,913 @@
+#king-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    padding: 22px;
+    border-radius: 20px;
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-card);
+    min-height: 440px;
+}
+
+/* 방장 설정 바 */
+#king-host-bar {
+    display: none;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background-color: var(--bg-surface-2);
+    border: 1px solid var(--border-subtle);
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-size: 0.88rem;
+}
+
+.king-host-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+}
+
+.king-select-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    color: var(--text-secondary);
+    font-weight: 700;
+}
+
+#king-commands-count-select {
+    margin: 0;
+    padding: 5px 30px 5px 10px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    min-width: 78px;
+    background-color: var(--bg-input);
+    color: var(--text-primary);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238896ab' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 9px center;
+    background-size: 12px;
+    box-sizing: border-box;
+}
+
+.king-toggle-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    cursor: pointer;
+    color: var(--text-secondary);
+    font-weight: 700;
+}
+
+.king-toggle-label input[type="checkbox"] {
+    margin: 0;
+    accent-color: var(--accent-border);
+}
+
+#king-pending-note {
+    display: none;
+    color: var(--warning-text);
+    background-color: var(--warning-bg);
+    border: 1px solid var(--warning-border);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 800;
+}
+
+/* 공통 상단 바 */
+#king-header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    background-color: var(--bg-surface-2);
+    border: 1px solid var(--border-subtle);
+    padding: 11px 16px;
+    border-radius: 14px;
+    font-weight: 800;
+    font-size: 0.94rem;
+}
+
+.king-header-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+#king-command-progress-badge {
+    display: none;
+    background-color: var(--tag-bg);
+    border: 1px solid var(--border-strong);
+    color: var(--tag-text);
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 800;
+}
+
+#king-anon-badge {
+    display: none;
+    background-color: var(--warning-bg);
+    border: 1px solid var(--warning-border);
+    color: var(--warning-text);
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 800;
+}
+
+#king-timer-badge {
+    display: none;
+    background-color: var(--accent);
+    color: var(--accent-text);
+    padding: 4px 13px;
+    border-radius: 999px;
+    font-size: 0.86rem;
+    font-weight: 800;
+}
+
+#king-timer-badge.is-urgent {
+    background-color: #dc2626;
+    color: #ffffff;
+}
+
+.king-phase-box {
+    display: none;
+    flex-direction: column;
+    gap: 14px;
+}
+
+#king-reshuffle-banner {
+    display: none;
+    text-align: center;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background-color: var(--accent-soft);
+    border: 1.5px solid var(--accent-border);
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    font-weight: 800;
+}
+
+/* 인원 부족 대기 패널 */
+.king-info-panel {
+    background-color: var(--bg-surface-2);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 42px 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.king-info-title {
+    font-size: 1.12rem;
+    font-weight: 900;
+    color: var(--text-primary);
+}
+
+.king-info-sub {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* 1단계: 왕 작성 패널 */
+#king-writer-panel {
+    display: none;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.king-role-banner {
+    text-align: center;
+    padding: 13px 16px;
+    border-radius: 14px;
+    font-size: 1.04rem;
+    font-weight: 800;
+}
+
+.king-role-banner.is-king {
+    background-color: var(--warning-bg);
+    border: 2px solid var(--warning-border);
+    color: var(--warning-text);
+}
+
+.king-section {
+    background-color: var(--bg-surface-2);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.king-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.king-section-title {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--text-secondary);
+}
+
+.king-mini-btn {
+    background-color: var(--bg-surface);
+    color: var(--text-muted);
+    border: 1px solid var(--border-subtle);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin: 0;
+}
+
+.king-mini-btn:hover {
+    background-color: var(--bg-surface-3);
+    color: var(--text-primary);
+}
+
+.king-target-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.king-target-btn {
+    min-width: 66px;
+    padding: 8px 15px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border-subtle);
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    font-size: 0.92rem;
+    font-weight: 800;
+    cursor: pointer;
+    margin: 0;
+    transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.king-target-btn:hover {
+    border-color: var(--accent-border);
+}
+
+.king-target-btn.is-known {
+    border-color: var(--accent-border);
+    background-color: var(--accent-soft);
+}
+
+.king-target-known-name {
+    font-size: 0.78em;
+    font-weight: 700;
+    color: var(--tag-text);
+    margin-left: 4px;
+}
+
+.king-target-btn.is-selected {
+    background-color: var(--accent);
+    border-color: var(--accent-border);
+    color: var(--accent-text);
+    box-shadow: 0 4px 12px var(--accent-soft);
+    transform: translateY(-1px);
+}
+
+.king-target-btn.is-selected .king-target-known-name {
+    color: var(--accent-text);
+    opacity: 0.85;
+}
+
+.king-target-btn.is-all.is-selected {
+    background-color: #dc2626;
+    border-color: #fca5a5;
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(220, 38, 38, 0.4);
+}
+
+.king-command-tools {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.king-tool-btn {
+    border: 1px solid var(--border-subtle);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    cursor: pointer;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.king-tool-btn.is-codex {
+    background-color: var(--accent);
+    border-color: var(--accent-border);
+    color: var(--accent-text);
+}
+
+.king-tool-btn.is-codex:hover {
+    background-color: var(--accent-hover);
+}
+
+.king-tool-btn.is-random {
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+}
+
+.king-tool-btn.is-random:hover {
+    background-color: var(--bg-surface-3);
+}
+
+#king-command-input {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 11px 14px;
+    background-color: var(--bg-input);
+    color: var(--text-primary);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    font-size: 0.94rem;
+    line-height: 1.48;
+    resize: vertical;
+}
+
+.king-writer-footer {
+    display: flex;
+    justify-content: flex-end;
+}
+
+#king-declare-btn {
+    background: var(--glow-bg);
+    color: var(--glow-text);
+    border: none;
+    padding: 13px 30px;
+    border-radius: 999px;
+    font-size: 1rem;
+    font-weight: 900;
+    box-shadow: 0 8px 22px var(--glow-shadow);
+    cursor: pointer;
+    margin: 0;
+}
+
+#king-declare-btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.05);
+}
+
+/* 1단계: 일반 참가자 / 관전자 화면 */
+#king-citizen-waiting {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 24px 12px;
+}
+
+#king-my-role-card {
+    width: 230px;
+    padding: 24px 16px;
+    border-radius: 20px;
+    background-color: var(--accent-soft);
+    border: 2px solid var(--accent-border);
+    box-shadow: var(--shadow-card);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+#king-my-role-card.is-spectator {
+    background-color: var(--bg-surface-2);
+    border-color: var(--border-subtle);
+    box-shadow: none;
+}
+
+#king-my-role-label {
+    font-size: 0.84rem;
+    color: var(--tag-text);
+    font-weight: 800;
+}
+
+#king-my-role-number {
+    font-size: 2.6rem;
+    font-weight: 900;
+    color: var(--text-primary);
+    line-height: 1.1;
+}
+
+#king-my-role-card.is-spectator #king-my-role-number {
+    font-size: 1.38rem;
+    color: var(--text-secondary);
+}
+
+#king-my-role-sub {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.king-waiting-desc {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+/* 2단계: 선포 & 정체 공개 화면 */
+#king-declared-banner {
+    text-align: center;
+    padding: 12px 16px;
+    border-radius: 14px;
+    background-color: var(--bg-surface-2);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    font-weight: 800;
+    font-size: 0.98rem;
+}
+
+#king-declared-banner.is-hit-me {
+    background-color: #dc2626;
+    border: 2px solid #fde047;
+    color: #ffffff;
+    box-shadow: 0 0 18px rgba(220, 38, 38, 0.45);
+}
+
+#king-command-billboard {
+    background-color: var(--bg-surface-2);
+    border: 2px solid var(--accent-border);
+    border-radius: 18px;
+    padding: 20px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+}
+
+#king-billboard-targets {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+}
+
+.king-billboard-chip {
+    background-color: var(--accent);
+    border: 1px solid var(--accent-border);
+    color: var(--accent-text);
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 900;
+}
+
+#king-billboard-text {
+    font-size: 1.18rem;
+    font-weight: 900;
+    color: var(--text-primary);
+    line-height: 1.48;
+    word-break: keep-all;
+    white-space: pre-wrap;
+}
+
+#king-reveal-status {
+    text-align: center;
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: var(--tag-text);
+}
+
+/* 지목된 번호 3D 공개 카드 */
+#king-reveal-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.king-reveal-slot {
+    width: 132px;
+    height: 114px;
+    perspective: 700px;
+}
+
+.king-reveal-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.king-reveal-inner.is-revealed {
+    transform: rotateY(180deg);
+}
+
+.king-reveal-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    box-sizing: border-box;
+    text-align: center;
+    gap: 6px;
+}
+
+.king-reveal-locked {
+    background: repeating-linear-gradient(
+        45deg,
+        var(--bg-surface-2),
+        var(--bg-surface-2) 10px,
+        var(--bg-surface-3) 10px,
+        var(--bg-surface-3) 20px
+    );
+    border: 2px solid var(--accent-border);
+    animation: kingCardPulse 0.65s infinite alternate ease-in-out;
+}
+
+@keyframes kingCardPulse {
+    0% { transform: scale(0.97); }
+    100% { transform: scale(1.03); }
+}
+
+.king-reveal-num {
+    font-size: 1.32rem;
+    font-weight: 900;
+    color: var(--text-primary);
+}
+
+.king-reveal-lock-sub {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    font-weight: 700;
+}
+
+.king-reveal-opened {
+    transform: rotateY(180deg);
+    background-color: var(--bg-surface-2);
+    border: 2px solid var(--accent-border);
+    box-shadow: var(--shadow-card);
+}
+
+.king-reveal-slot.is-already-known .king-reveal-opened {
+    border-style: solid;
+    background-color: var(--accent-soft);
+}
+
+.king-reveal-slot.is-me .king-reveal-opened {
+    background: linear-gradient(145deg, #b91c1c, #dc2626);
+    border: 3px solid #fde047;
+    box-shadow: 0 0 18px rgba(220, 38, 38, 0.5);
+}
+
+.king-reveal-open-num {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--tag-text);
+}
+
+.king-reveal-slot.is-me .king-reveal-open-num {
+    color: #fef08a;
+}
+
+.king-reveal-open-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 1.04rem;
+    font-weight: 900;
+    color: var(--text-primary);
+    word-break: keep-all;
+}
+
+.king-reveal-slot.is-me .king-reveal-open-name {
+    color: #ffffff;
+}
+
+.king-color-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 1.5px solid var(--bg-surface);
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+/* 전체 번호 요약 */
+#king-all-roles-wrap {
+    display: none;
+    background-color: var(--bg-surface-2);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 14px;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.king-all-roles-title {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--text-muted);
+}
+
+#king-all-roles-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.king-role-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.king-role-pill.is-targeted {
+    background-color: var(--accent-soft);
+    border-color: var(--accent-border);
+    color: var(--text-primary);
+    font-weight: 800;
+}
+
+.king-role-pill.is-hidden {
+    border-style: dashed;
+    border-color: var(--border-subtle);
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+/* 하단 다음 라운드 바 */
+#king-next-round-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-subtle);
+}
+
+#king-next-round-note {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+.king-next-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+}
+
+#king-next-cmd-btn {
+    display: none;
+    background: var(--glow-bg);
+    color: var(--glow-text);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-weight: 800;
+    box-shadow: 0 6px 18px var(--glow-shadow);
+    cursor: pointer;
+    margin: 0;
+}
+
+#king-next-cmd-btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.05);
+}
+
+#king-reshuffle-next-cmd-btn {
+    display: none;
+    background-color: var(--accent);
+    color: var(--accent-text);
+    border: none;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-weight: 800;
+    cursor: pointer;
+    margin: 0;
+}
+
+#king-reshuffle-next-cmd-btn:hover {
+    background-color: var(--accent-hover);
+}
+
+#king-next-round-btn {
+    display: none;
+    background: var(--glow-bg);
+    color: var(--glow-text);
+    border: none;
+    padding: 10px 24px;
+    border-radius: 999px;
+    font-weight: 800;
+    box-shadow: 0 6px 18px var(--glow-shadow);
+    cursor: pointer;
+    margin: 0;
+}
+
+#king-next-round-btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.05);
+}
+
+#king-next-round-btn.is-early-end {
+    background: var(--bg-surface-2);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-subtle);
+    box-shadow: none;
+}
+
+#king-next-round-btn.is-early-end:hover {
+    background: var(--bg-surface-3);
+    color: var(--text-primary);
+}
+
+/* === 명령 도감 팝업 === */
+#king-codex-modal {
+    position: fixed;
+    inset: 0;
+    background-color: var(--bg-overlay);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 1050;
+    box-sizing: border-box;
+}
+
+#king-codex-card {
+    width: 100%;
+    max-width: 560px;
+    max-height: 82vh;
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    border: 1px solid var(--border-subtle);
+    border-radius: 24px;
+    padding: 22px;
+    box-shadow: var(--shadow-modal);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-sizing: border-box;
+}
+
+.king-codex-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 10px;
+}
+
+.king-codex-header h3 {
+    margin: 0;
+    font-size: 1.14rem;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+#king-codex-close-x {
+    background: transparent;
+    color: var(--text-muted);
+    border: none;
+    font-size: 1.15rem;
+    font-weight: 800;
+    padding: 4px 8px;
+    border-radius: 8px;
+    margin: 0;
+    cursor: pointer;
+}
+
+#king-codex-close-x:hover {
+    background-color: var(--bg-surface-2);
+    color: var(--text-primary);
+}
+
+.king-codex-sub {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+}
+
+#king-codex-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.king-codex-tab {
+    background-color: var(--bg-surface-2);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-subtle);
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    cursor: pointer;
+    margin: 0;
+}
+
+.king-codex-tab.is-active {
+    background-color: var(--accent);
+    border-color: var(--accent-border);
+    color: var(--accent-text);
+}
+
+#king-codex-list {
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-right: 4px;
+    flex: 1;
+}
+
+.king-codex-item {
+    width: 100%;
+    text-align: left;
+    background-color: var(--bg-surface-2);
+    color: var(--text-primary);
+    border: 1.5px solid transparent;
+    border-radius: 14px;
+    padding: 12px 14px;
+    cursor: pointer;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.king-codex-item:hover {
+    background-color: var(--accent-soft);
+    border-color: var(--accent-border);
+}
+
+.king-codex-item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.king-codex-item-title {
+    font-size: 0.94rem;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.king-codex-item-tag {
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: var(--tag-text);
+    background-color: var(--tag-bg);
+    padding: 2px 9px;
+    border-radius: 999px;
+    flex-shrink: 0;
+}
+
+.king-codex-item-desc {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.42;
+    font-weight: normal;
+}

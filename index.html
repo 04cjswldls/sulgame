@@ -1,0 +1,148 @@
+<!-- 메인 로비 및 대기방 -->
+<!DOCTYPE html>
+<html lang="ko" data-theme="navy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>술게임</title>
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('alcohol_game_theme');
+                if (saved === 'navy' || saved === 'cream' || saved === 'wine') {
+                    document.documentElement.dataset.theme = saved;
+                }
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+    <link rel="stylesheet" href="./styles/themes/navy.css">
+    <link rel="stylesheet" href="./styles/themes/cream.css">
+    <link rel="stylesheet" href="./styles/themes/wine.css">
+    <link rel="stylesheet" href="./styles/main.css">
+</head>
+<body>
+    <!-- 로비 화면 -->
+    <div id="lobby-screen">
+        <div class="lobby-shell">
+            <div class="lobby-hero">
+                <div class="lobby-logo">🍻</div>
+                <h1>술게임</h1>
+                <p>친구들이 알아볼 수 있는 닉네임을 적어주세요.</p>
+            </div>
+
+            <div class="lobby-card">
+                <label class="lobby-field-label" for="nickname-input">닉네임</label>
+                <input type="text" id="nickname-input" placeholder="닉네임 입력 (예: 홍길동)" maxlength="12" autocomplete="off">
+
+                <div class="lobby-actions">
+                    <button type="button" id="create-room-btn">새로운 방 만들기</button>
+
+                    <div class="lobby-divider"><span>또는 기존 방 입장</span></div>
+
+                    <div class="lobby-join-row">
+                        <input type="text" id="room-code-input" placeholder="방 번호 4자리" maxlength="4" inputmode="numeric" autocomplete="off">
+                        <button type="button" id="join-room-btn">기존 방 참여하기</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 게임 대기방 화면 -->
+    <div id="WaitingRoom-screen">
+        <div id="room-info">방 이름 (또는 번호)</div>
+
+        <div class="waiting-body">
+            <div class="waiting-left">
+                <div id="participants-list">
+                    <h3>참가자</h3>
+                    <ul id="user-list" class="player-list"></ul>
+                </div>
+                <div id="waiting-chat-slot" class="chat-slot"></div>
+            </div>
+
+            <div class="waiting-right">
+                <div class="waiting-right-header">
+                    <h3>게임 선택</h3>
+                    <span>방장이 게임을 고르고 시작합니다</span>
+                </div>
+
+                <!-- js/room/waitingRoom.js가 gameRegistry 기준으로 자동 렌더링 -->
+                <div id="game-selection"></div>
+
+                <div class="waiting-footer">
+                    <button type="button" id="lobby-rules-btn">규칙 보기</button>
+                    <button type="button" id="start-game-btn">게임 시작하기</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 실제 게임 진행 화면 -->
+    <div id="game-screen">
+        <div class="game-top-bar">
+            <div class="game-title-group">
+                <strong id="current-game-title">게임 이름</strong>
+                <button type="button" id="game-rules-btn" title="게임 규칙 보기">?</button>
+            </div>
+            <button type="button" id="back-to-waiting-btn">대기방으로 돌아가기</button>
+        </div>
+
+        <div class="game-body">
+            <div class="game-sidebar">
+                <div class="sidebar-box active-box">
+                    <h4>참여 중</h4>
+                    <ul id="active-player-list" class="player-list"></ul>
+                </div>
+
+                <div class="sidebar-box sleep-box">
+                    <h4>수면방</h4>
+                    <ul id="sleep-player-list" class="player-list"></ul>
+                </div>
+
+                <!-- 최근 당첨 기록 (랜덤 뽑기 전용) -->
+                <div id="random-history-box" class="sidebar-box history-box">
+                    <h4>최근 당첨 (3회)</h4>
+                    <ol id="random-history-list"></ol>
+                </div>
+
+                <!-- 실시간 채팅 슬롯 -->
+                <div id="game-chat-slot" class="chat-slot"></div>
+            </div>
+
+            <div class="game-main">
+                <div id="sleep-notice-banner">
+                    <span>💤 현재 <strong>수면방</strong>에 있어 게임 조작이 비활성화되었습니다.</span>
+                    <button type="button" id="wake-up-btn">나 일어남</button>
+                </div>
+
+                <!-- games/*.html 내용이 동적으로 삽입되는 영역 -->
+                <div id="game-container"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 공통 게임 규칙 팝업 -->
+    <div id="rules-modal">
+        <div id="rules-modal-card">
+            <div id="rules-modal-header">
+                <h3 id="rules-modal-title">게임 규칙</h3>
+                <button type="button" id="rules-modal-close-x" aria-label="닫기">✕</button>
+            </div>
+            <div id="rules-change-banner">
+                <span id="rules-change-text"></span>
+                <button type="button" id="rules-change-btn">보러 가기</button>
+            </div>
+            <p id="rules-modal-summary"></p>
+            <ul id="rules-modal-list"></ul>
+            <div id="rules-modal-tip"></div>
+            <div id="rules-modal-footer">
+                <button type="button" id="rules-modal-close-btn">닫기</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="./js/app.js"></script>
+</body>
+</html>

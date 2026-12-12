@@ -1,0 +1,61 @@
+/* styles/themes/wine.css: 🍷 와인 (다크 변형 테마) */
+:root[data-theme="wine"] {
+    color-scheme: dark;
+
+    --bg-page: #130b14;
+    --bg-surface: #211424;
+    --bg-surface-2: #301d35;
+    --bg-surface-3: #3e2545;
+    --bg-input: #170d19;
+    --bg-overlay: rgba(12, 6, 14, 0.76);
+    --bg-chat: rgba(33, 20, 36, 0.94);
+    --bg-chat-expanded: rgba(33, 20, 36, 0.99);
+
+    --border-subtle: rgba(251, 207, 232, 0.11);
+    --border-strong: rgba(244, 114, 182, 0.38);
+
+    --text-primary: #fdf4ff;
+    --text-secondary: #e6d1ec;
+    --text-muted: #b89bbd;
+
+    --accent: #fbcfe8;
+    --accent-hover: #f9a8d4;
+    --accent-text: #2a0f26;
+    --accent-border: #f472b6;
+    --accent-soft: rgba(251, 207, 232, 0.14);
+
+    --tag-bg: rgba(251, 207, 232, 0.15);
+    --tag-text: #fbcfe8;
+
+    --glow-bg: linear-gradient(135deg, #ec4899, #a855f7);
+    --glow-text: #ffffff;
+    --glow-shadow: rgba(236, 72, 153, 0.38);
+
+    --danger-bg: #3b1724;
+    --danger-hover: #521f31;
+    --danger-text: #fda4af;
+    --danger-border: rgba(253, 164, 175, 0.28);
+
+    --success-bg: #17332a;
+    --success-text: #86efac;
+    --success-border: rgba(134, 239, 172, 0.3);
+
+    --warning-bg: #3d2415;
+    --warning-text: #fde68a;
+    --warning-border: rgba(253, 230, 138, 0.35);
+
+    --me-bg: rgba(251, 207, 232, 0.16);
+    --me-text: #fdf2f8;
+    --me-border: rgba(244, 114, 182, 0.48);
+
+    --shadow-card: 0 12px 28px rgba(0, 0, 0, 0.36);
+    --shadow-modal: 0 22px 50px rgba(0, 0, 0, 0.65);
+    --shadow-chat: 0 -12px 32px rgba(0, 0, 0, 0.62);
+
+    --scrollbar-track: rgba(255, 255, 255, 0.04);
+    --scrollbar-thumb: rgba(184, 155, 189, 0.38);
+
+    /* 유저 색상(oklch) 자동 보정 */
+    --player-l: 0.78;
+    --player-c: 0.14;
+}

@@ -1,0 +1,62 @@
+/* styles/themes/navy.css: 🌙 네이비 (기본 다크 테마) */
+:root,
+:root[data-theme="navy"] {
+    color-scheme: dark;
+
+    --bg-page: #090f1e;
+    --bg-surface: #131d33;
+    --bg-surface-2: #1d2c4a;
+    --bg-surface-3: #26385e;
+    --bg-input: #0b1326;
+    --bg-overlay: rgba(5, 10, 22, 0.72);
+    --bg-chat: rgba(19, 29, 51, 0.94);
+    --bg-chat-expanded: rgba(19, 29, 51, 0.99);
+
+    --border-subtle: rgba(186, 230, 253, 0.11);
+    --border-strong: rgba(125, 211, 252, 0.32);
+
+    --text-primary: #f0f9ff;
+    --text-secondary: #cbd5e1;
+    --text-muted: #8fa6c7;
+
+    --accent: #bae6fd;
+    --accent-hover: #7dd3fc;
+    --accent-text: #0c1b33;
+    --accent-border: #7dd3fc;
+    --accent-soft: rgba(186, 230, 253, 0.14);
+
+    --tag-bg: rgba(186, 230, 253, 0.14);
+    --tag-text: #bae6fd;
+
+    --glow-bg: linear-gradient(135deg, #38bdf8, #818cf8);
+    --glow-text: #ffffff;
+    --glow-shadow: rgba(56, 189, 248, 0.36);
+
+    --danger-bg: #351a25;
+    --danger-hover: #4c2233;
+    --danger-text: #fda4af;
+    --danger-border: rgba(253, 164, 175, 0.28);
+
+    --success-bg: #133529;
+    --success-text: #86efac;
+    --success-border: rgba(134, 239, 172, 0.3);
+
+    --warning-bg: #3b2a10;
+    --warning-text: #fde68a;
+    --warning-border: rgba(253, 230, 138, 0.35);
+
+    --me-bg: rgba(186, 230, 253, 0.16);
+    --me-text: #e0f2fe;
+    --me-border: rgba(125, 211, 252, 0.45);
+
+    --shadow-card: 0 12px 28px rgba(0, 0, 0, 0.32);
+    --shadow-modal: 0 22px 50px rgba(0, 0, 0, 0.62);
+    --shadow-chat: 0 -12px 32px rgba(0, 0, 0, 0.58);
+
+    --scrollbar-track: rgba(255, 255, 255, 0.04);
+    --scrollbar-thumb: rgba(148, 163, 184, 0.35);
+
+    /* 유저 색상(oklch) 자동 보정 */
+    --player-l: 0.78;
+    --player-c: 0.14;
+}

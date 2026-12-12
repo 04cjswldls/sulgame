@@ -1,0 +1,100 @@
+<link rel="stylesheet" href="./games/stopwatch/stopwatch.css">
+
+<div id="sw-stage">
+    <!-- 방장 전용 설정 바 (준비 / 결과 화면에서만 표시) -->
+    <div id="sw-host-bar">
+        <div class="sw-host-row">
+            <span class="sw-host-label">목표 시간:</span>
+            <div class="sw-target-group">
+                <button type="button" class="sw-mode-btn" data-mode="5">5초</button>
+                <button type="button" class="sw-mode-btn is-active" data-mode="10">10초</button>
+                <button type="button" class="sw-mode-btn" data-mode="15">15초</button>
+                <label class="sw-custom-box" id="sw-custom-box">
+                    <span class="sw-custom-tag">직접</span>
+                    <input type="number" id="sw-custom-input" min="3" max="60" step="0.01" value="7" placeholder="3~60">
+                    <span>초</span>
+                </label>
+                <button type="button" class="sw-mode-btn is-random" data-mode="random">🎲 랜덤</button>
+            </div>
+        </div>
+
+        <div class="sw-host-row">
+            <div class="sw-option-group">
+                <span class="sw-host-label">블라인드:</span>
+                <button type="button" class="sw-blind-btn is-active" data-blind="partial">초반 30% 공개</button>
+                <button type="button" class="sw-blind-btn" data-blind="full">완전 블라인드</button>
+            </div>
+
+            <label class="sw-toggle-label">
+                <input type="checkbox" id="sw-overburst-checkbox">
+                <span>🔥 오버버스트 모드 (초과 시 전원 당첨)</span>
+            </label>
+        </div>
+    </div>
+
+    <!-- 공통 상단 상태 바 -->
+    <div id="sw-header-bar">
+        <div class="sw-header-group">
+            <span id="sw-status-text">스톱워치 게임 준비 중...</span>
+            <span id="sw-rule-chips"></span>
+        </div>
+        <span id="sw-progress-badge">0 / 0명 완료</span>
+    </div>
+
+    <!-- 1단계: 준비 화면 -->
+    <div id="sw-phase-setup" class="sw-phase-box">
+        <div class="sw-setup-card">
+            <div class="sw-setup-icon">⏱️</div>
+            <div id="sw-setup-summary" class="sw-setup-title">목표: 10.00초</div>
+            <div id="sw-setup-rules" class="sw-setup-sub">초반 30% 공개 · 일반 오차 비교</div>
+            <div id="sw-setup-wait-text" class="sw-setup-wait"></div>
+            <button type="button" id="sw-start-btn">⏱️ 라운드 시작!</button>
+        </div>
+    </div>
+
+    <!-- 2단계: 3초 예비 화면 (목표 초 & 규칙 확인 + 카운트다운) -->
+    <div id="sw-phase-countdown" class="sw-phase-box">
+        <div class="sw-countdown-card">
+            <div class="sw-countdown-label">이번 라운드 목표 시간</div>
+            <div id="sw-countdown-target">10.00초</div>
+            <div id="sw-countdown-rules"></div>
+            <div id="sw-countdown-number">3</div>
+            <div class="sw-countdown-tip">곧 시작합니다! Space 키 또는 STOP 버튼으로 멈출 수 있어요.</div>
+        </div>
+    </div>
+
+    <!-- 3단계: 블라인드 측정 화면 -->
+    <div id="sw-phase-running" class="sw-phase-box">
+        <div class="sw-running-card">
+            <div id="sw-running-target-label">🎯 목표: 10.00초</div>
+
+            <div id="sw-clock-box">
+                <div id="sw-clock-display">0.00</div>
+                <div id="sw-clock-sub">초반 3.00초까지 표시됩니다</div>
+            </div>
+
+            <button type="button" id="sw-stop-btn">🛑 STOP! (Space)</button>
+            <div id="sw-my-submit-msg"></div>
+        </div>
+
+        <div id="sw-submit-status-bar"></div>
+    </div>
+
+    <!-- 4단계: 순차 결과 공개 화면 -->
+    <div id="sw-phase-finished" class="sw-phase-box">
+        <div id="sw-result-banner">🥁 기록을 공개합니다...</div>
+
+        <div id="sw-reveal-controls">
+            <span id="sw-result-target-info"></span>
+            <button type="button" id="sw-skip-reveal-btn">⏩ 바로 전체 보기</button>
+        </div>
+
+        <div id="sw-result-list"></div>
+        <div id="sw-missed-list"></div>
+
+        <div id="sw-result-footer">
+            <span id="sw-result-footer-note"></span>
+            <button type="button" id="sw-next-round-btn">⏱️ 다음 라운드 시작</button>
+        </div>
+    </div>
+</div>

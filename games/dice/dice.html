@@ -1,0 +1,86 @@
+<link rel="stylesheet" href="./games/dice/dice.css">
+
+<div id="dice-stage">
+    <!-- 공통 상단 상태 바 -->
+    <div id="dice-header-bar">
+        <div class="dice-header-group">
+            <span id="dice-bottle-badge">🍾 준비 중...</span>
+            <span id="dice-direction-badge">→ 정방향</span>
+        </div>
+        <span id="dice-timer-badge">⏳ 20초</span>
+    </div>
+
+    <!-- 1단계: 시작 전 병 수 설정 -->
+    <div id="dice-phase-setup" class="dice-phase-box">
+        <div id="dice-setup-host" class="dice-setup-panel">
+            <div class="dice-setup-title">🍾 몇 병으로 진행할까요? (소주 1병 = 7잔)</div>
+
+            <div class="dice-quick-bottles">
+                <button type="button" class="dice-quick-btn" data-bottles="1">1병</button>
+                <button type="button" class="dice-quick-btn is-active" data-bottles="2">2병</button>
+                <button type="button" class="dice-quick-btn" data-bottles="3">3병</button>
+                <button type="button" class="dice-quick-btn" data-bottles="4">4병</button>
+                <button type="button" class="dice-quick-btn" data-bottles="5">5병</button>
+            </div>
+
+            <div class="dice-custom-input-row">
+                <input type="number" id="dice-bottle-input" min="1" step="1" value="2">
+                <span class="dice-unit-label">병</span>
+                <span id="dice-setup-shots-preview">(총 14잔)</span>
+            </div>
+
+            <div class="dice-setup-help">
+                일반 턴 <strong>20초</strong> · 술 마시는 턴 <strong>35초</strong> (초과 시 자동 수면방 이동)<br>
+                병을 다 비운 뒤 테이블 위 남은 잔까지 모두 마시면 게임이 종료됩니다.
+            </div>
+
+            <button type="button" id="dice-start-btn">순서 섞고 게임 시작!</button>
+        </div>
+
+        <div id="dice-setup-waiting" class="dice-setup-panel">
+            <div class="dice-waiting-title">방장이 소주 병 수를 정하고 있습니다...</div>
+            <div class="dice-waiting-sub">시작하면 진행 순서가 랜덤으로 배치됩니다.</div>
+        </div>
+    </div>
+
+    <!-- 2단계: 세로 3단 진행 화면 -->
+    <div id="dice-phase-playing" class="dice-phase-box">
+        <!-- [1단] 소주잔 5개 가로 일렬 (Live Server 잘림 방지를 위해 SVG는 diceUI.js에서 삽입) -->
+        <div id="dice-cups-area">
+            <div class="dice-cup" data-cup="1"></div>
+            <div class="dice-cup" data-cup="2"></div>
+            <div class="dice-cup" data-cup="3"></div>
+            <div class="dice-cup" data-cup="4"></div>
+            <div class="dice-cup" data-cup="5"></div>
+        </div>
+
+        <!-- [2단] 주사위 굴리기 버튼 (+ 병 소진 시 방장 전용 결과 보고 끝내기 버튼) -->
+        <div id="dice-action-area">
+            <div id="dice-roll-wrap">
+                <button type="button" id="dice-roll-btn" disabled>🎲 주사위 굴리기</button>
+            </div>
+            <div id="dice-early-new-wrap">
+                <button type="button" id="dice-early-new-btn">🏁 결과 보고 끝내기</button>
+            </div>
+        </div>
+
+        <!-- [3단] 참가자 순서 -->
+        <div id="dice-order-list"></div>
+    </div>
+
+    <!-- 3단계: 게임 종료 개인별 순위 화면 -->
+    <div id="dice-phase-finished" class="dice-phase-box">
+        <div id="dice-result-summary"></div>
+        <div id="dice-ranking-list"></div>
+        <div id="dice-result-footer">
+            <button type="button" id="dice-new-game-btn">새 판 설정하기</button>
+        </div>
+    </div>
+
+    <!-- 주사위 굴림 반투명 오버레이 -->
+    <div id="dice-roll-overlay">
+        <div id="dice-overlay-die"></div>
+        <div id="dice-overlay-caption"></div>
+        <div id="dice-overlay-verdict"></div>
+    </div>
+</div>

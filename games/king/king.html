@@ -1,0 +1,129 @@
+<link rel="stylesheet" href="./games/king/king.css">
+
+<div id="king-stage">
+    <!-- 방장 전용 상단 설정 1줄 바 -->
+    <div id="king-host-bar">
+        <div class="king-host-controls">
+            <label class="king-select-label">
+                ⚙️ 명령 횟수:
+                <select id="king-commands-count-select">
+                    <option value="1">1회</option>
+                    <option value="2">2회</option>
+                    <option value="3">3회</option>
+                </select>
+            </label>
+
+            <label class="king-toggle-label">
+                <input type="checkbox" id="king-anonymous-checkbox">
+                <span>🎭 익명 왕 모드 (끝까지 비공개)</span>
+            </label>
+        </div>
+        <span id="king-pending-note">※ 다음 라운드부터 적용</span>
+    </div>
+
+    <!-- 공통 상단 상태 바 -->
+    <div id="king-header-bar">
+        <div class="king-header-group">
+            <span id="king-status-text">👑 왕 게임 준비 중...</span>
+            <span id="king-command-progress-badge">명령 1 / 1</span>
+            <span id="king-anon-badge">🎭 익명 왕</span>
+        </div>
+        <span id="king-timer-badge">⏳ 05:00</span>
+    </div>
+
+    <!-- 인원 부족 대기 화면 (깨어 있는 인원 3명 미만) -->
+    <div id="king-phase-need-players" class="king-phase-box">
+        <div class="king-info-panel">
+            <div class="king-info-title">👑 왕 게임은 3명 이상부터 시작할 수 있습니다</div>
+            <div id="king-need-players-desc" class="king-info-sub">현재 깨어 있는 인원이 3명 이상이 되면 자동으로 라운드가 시작됩니다.</div>
+        </div>
+    </div>
+
+    <!-- 1단계: 명령 작성 중 -->
+    <div id="king-phase-writing" class="king-phase-box">
+        <div id="king-reshuffle-banner"></div>
+
+        <!-- 왕 전용 명령 작성 폼 -->
+        <div id="king-writer-panel">
+            <div class="king-role-banner is-king">
+                👑 당신은 이번 라운드의 <strong>왕</strong>입니다!
+            </div>
+
+            <div class="king-section">
+                <div class="king-section-header">
+                    <span class="king-section-title">1. 대상 번호 선택 (복수 선택 가능)</span>
+                    <button type="button" id="king-clear-targets-btn" class="king-mini-btn">선택 초기화</button>
+                </div>
+                <div id="king-target-buttons" class="king-target-grid"></div>
+            </div>
+
+            <div class="king-section">
+                <div class="king-section-header">
+                    <span class="king-section-title">2. 명령 내용</span>
+                    <div class="king-command-tools">
+                        <button type="button" id="king-open-codex-btn" class="king-tool-btn is-codex">📖 명령 도감</button>
+                        <button type="button" id="king-random-cmd-btn" class="king-tool-btn is-random">🎲 랜덤</button>
+                    </div>
+                </div>
+                <textarea id="king-command-input" rows="3" maxlength="160" placeholder="명령을 직접 입력하거나 [📖 명령 도감] / [🎲 랜덤]으로 채워보세요!"></textarea>
+            </div>
+
+            <div class="king-writer-footer">
+                <button type="button" id="king-declare-btn">📢 명령 선포하기!</button>
+            </div>
+        </div>
+
+        <!-- 일반 참가자 / 관전자 대기 화면 -->
+        <div id="king-citizen-waiting">
+            <div id="king-my-role-card">
+                <div id="king-my-role-label">내 비밀 번호</div>
+                <div id="king-my-role-number">1번</div>
+                <div id="king-my-role-sub">다른 사람에게는 비밀입니다!</div>
+            </div>
+            <div id="king-waiting-king-text" class="king-waiting-desc"></div>
+        </div>
+    </div>
+
+    <!-- 2단계: 명령 선포 (2초 서스펜스) & 정체 자동 공개 -->
+    <div id="king-phase-declared" class="king-phase-box">
+        <div id="king-declared-banner"></div>
+
+        <div id="king-command-billboard">
+            <div id="king-billboard-targets"></div>
+            <div id="king-billboard-text"></div>
+        </div>
+
+        <div id="king-reveal-status"></div>
+
+        <!-- 지목된 번호 카드 목록 (2초 후 자동 뒤집기) -->
+        <div id="king-reveal-cards"></div>
+
+        <!-- 번호 현황 (중간 명령: 공개된 번호만 표시 / 마지막 명령: 전체 공개) -->
+        <div id="king-all-roles-wrap">
+            <div id="king-all-roles-title" class="king-all-roles-title">📋 이번 라운드 번호 현황</div>
+            <div id="king-all-roles-list"></div>
+        </div>
+
+        <div id="king-next-round-bar">
+            <span id="king-next-round-note"></span>
+            <div class="king-next-actions">
+                <button type="button" id="king-next-cmd-btn">다음 명령</button>
+                <button type="button" id="king-reshuffle-next-cmd-btn">🔀 번호 섞고 다음 명령</button>
+                <button type="button" id="king-next-round-btn">다음 라운드 시작</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 명령 도감 팝업 -->
+    <div id="king-codex-modal">
+        <div id="king-codex-card">
+            <div class="king-codex-header">
+                <h3>📖 왕 게임 명령 도감</h3>
+                <button type="button" id="king-codex-close-x" aria-label="닫기">✕</button>
+            </div>
+            <div class="king-codex-sub">명령을 클릭하면 번호가 자동으로 맞춰져 입력창에 채워집니다.</div>
+            <div id="king-codex-tabs"></div>
+            <div id="king-codex-list"></div>
+        </div>
+    </div>
+</div>

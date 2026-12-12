@@ -1,0 +1,643 @@
+#dice-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    padding: 22px;
+    border-radius: 20px;
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-card);
+    min-height: 420px;
+    overflow: hidden;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+/* 상단 정보 바 */
+#dice-header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    background-color: var(--bg-surface-2);
+    border: 1px solid var(--border-subtle);
+    padding: 11px 16px;
+    border-radius: 14px;
+    font-size: 0.9rem;
+    font-weight: 800;
+}
+
+.dice-header-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+#dice-bottle-badge {
+    color: var(--success-text);
+}
+
+#dice-bottle-badge.is-empty {
+    color: var(--warning-text);
+}
+
+#dice-direction-badge {
+    display: none;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    padding: 3px 11px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+}
+
+#dice-timer-badge {
+    display: none;
+    background-color: var(--accent);
+    color: var(--accent-text);
+    padding: 4px 13px;
+    border-radius: 999px;
+    font-size: 0.86rem;
+    font-weight: 800;
+}
+
+#dice-timer-badge.is-drink {
+    background-color: #dc2626;
+    color: #ffffff;
+}
+
+#dice-timer-badge.is-urgent {
+    background-color: #b91c1c;
+    color: #ffffff;
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.55);
+}
+
+.dice-phase-box {
+    display: none;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* 1단계: 시작 전 병 수 설정 화면 */
+.dice-setup-panel {
+    background-color: var(--bg-surface-2);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 28px 20px;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    text-align: center;
+}
+
+.dice-setup-title {
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: var(--text-primary);
+}
+
+.dice-unit-label {
+    font-weight: 800;
+    color: var(--text-secondary);
+}
+
+.dice-setup-help {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+.dice-waiting-title {
+    font-size: 1.06rem;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.dice-waiting-sub {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+}
+
+.dice-quick-bottles {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.dice-quick-btn {
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    border: 1.5px solid var(--border-subtle);
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 800;
+    cursor: pointer;
+    margin: 0;
+}
+
+.dice-quick-btn:hover {
+    background-color: var(--bg-surface-3);
+}
+
+.dice-quick-btn.is-active {
+    background-color: var(--accent);
+    border-color: var(--accent-border);
+    color: var(--accent-text);
+}
+
+.dice-custom-input-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+#dice-bottle-input {
+    width: 112px;
+    text-align: center;
+    font-size: 1.08rem;
+    font-weight: 800;
+    background-color: var(--bg-input);
+    color: var(--text-primary);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 8px 10px;
+    margin: 0;
+}
+
+#dice-setup-shots-preview {
+    color: var(--tag-text);
+    background-color: var(--tag-bg);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 800;
+}
+
+#dice-start-btn {
+    background: var(--glow-bg);
+    color: var(--glow-text);
+    border: none;
+    padding: 13px 32px;
+    border-radius: 999px;
+    font-size: 1rem;
+    font-weight: 800;
+    box-shadow: 0 8px 22px var(--glow-shadow);
+    cursor: pointer;
+    margin: 4px 0 0 0;
+}
+
+#dice-start-btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.05);
+}
+
+/* 2단계 [1단]: 상단 소주잔 5개 가로 배치 */
+#dice-cups-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    padding: 20px 14px;
+    background-color: var(--bg-surface-2);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+}
+
+.dice-cup {
+    position: relative;
+    flex: 1 1 0;
+    max-width: 78px;
+    min-width: 48px;
+    aspect-ratio: 56 / 64;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: filter 0.25s ease;
+}
+
+.soju-glass-svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.glass-body {
+    fill: rgba(148, 163, 184, 0.12);
+}
+
+.glass-base {
+    fill: rgba(148, 163, 184, 0.28);
+}
+
+.glass-rim {
+    fill: rgba(148, 163, 184, 0.12);
+    stroke: var(--text-muted);
+    stroke-width: 1.8;
+}
+
+.glass-outline {
+    fill: none;
+    stroke: var(--text-muted);
+    stroke-width: 2;
+    stroke-linejoin: round;
+}
+
+.glass-shine {
+    stroke: rgba(255, 255, 255, 0.35);
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+.glass-liquid,
+.glass-liquid-top {
+    opacity: 0;
+    transition: opacity 0.28s ease;
+}
+
+.glass-liquid {
+    fill: #38bdf8;
+}
+
+.glass-liquid-top {
+    fill: #bae6fd;
+}
+
+.dice-cup.is-full .glass-liquid {
+    opacity: 0.88;
+}
+
+.dice-cup.is-full .glass-liquid-top {
+    opacity: 0.96;
+}
+
+.dice-cup.is-full .glass-outline,
+.dice-cup.is-full .glass-rim {
+    stroke: #0ea5e9;
+}
+
+.dice-cup.is-full {
+    filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.55));
+}
+
+.dice-cup-num {
+    position: absolute;
+    top: 52%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.22rem;
+    font-weight: 900;
+    color: var(--text-secondary);
+    pointer-events: none;
+}
+
+.dice-cup.is-full .dice-cup-num {
+    color: #ffffff;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+}
+
+/* 2단계 [2단]: 중앙 주사위 굴리기 버튼 */
+#dice-action-area {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#dice-roll-wrap {
+    display: flex;
+    justify-content: center;
+}
+
+#dice-early-new-wrap {
+    display: none;
+    justify-content: flex-end;
+}
+
+#dice-early-new-btn {
+    background-color: var(--bg-surface-2);
+    color: var(--text-primary);
+    border: 1px solid var(--border-subtle);
+    padding: 7px 16px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin: 0;
+}
+
+#dice-early-new-btn:hover {
+    background-color: var(--bg-surface-3);
+}
+
+#dice-roll-btn {
+    background: var(--glow-bg);
+    color: var(--glow-text);
+    border: none;
+    padding: 15px 38px;
+    border-radius: 999px;
+    font-size: 1.1rem;
+    font-weight: 900;
+    cursor: pointer;
+    margin: 0;
+    min-width: 230px;
+    box-shadow: 0 8px 22px var(--glow-shadow);
+    transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+#dice-roll-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    filter: brightness(1.05);
+}
+
+#dice-roll-btn.is-drink-btn {
+    background: #dc2626;
+    border: 2px solid #fca5a5;
+    color: #ffffff;
+    padding: 16px 40px;
+    font-size: 1.16rem;
+    box-shadow: 0 0 22px rgba(239, 68, 68, 0.55);
+}
+
+#dice-roll-btn:disabled {
+    background: var(--bg-surface-2);
+    color: var(--text-muted);
+    border: 1px solid var(--border-subtle);
+    box-shadow: none;
+    cursor: default;
+}
+
+#dice-roll-btn:disabled.is-other-drink {
+    background: var(--danger-bg);
+    color: var(--danger-text);
+    border: 1px solid var(--danger-border);
+}
+
+/* 2단계 [3단]: 참가자 순서 */
+#dice-order-list {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px 6px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-subtle);
+}
+
+.dice-order-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    max-width: 100%;
+}
+
+.dice-seat {
+    width: fit-content;
+    flex: 0 0 auto;
+    max-width: 100%;
+    padding: 6px 13px;
+    border-radius: 999px;
+    background-color: var(--bg-surface-2);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    font-size: 0.86rem;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: center;
+    box-sizing: border-box;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.dice-seat.is-me {
+    background-color: var(--me-bg);
+    border-color: var(--me-border);
+    color: var(--me-text);
+}
+
+.dice-seat.is-turn {
+    background-color: #f59e0b;
+    border-color: #fef08a;
+    color: #0f172a;
+    font-weight: 900;
+    box-shadow: 0 0 14px rgba(245, 158, 11, 0.5);
+    transform: scale(1.06);
+}
+
+.dice-seat.is-drinking {
+    background-color: #dc2626;
+    border-color: #fecaca;
+    color: #ffffff;
+    font-weight: 900;
+    box-shadow: 0 0 16px rgba(239, 68, 68, 0.65);
+    transform: scale(1.08);
+}
+
+.dice-order-arrow {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 800;
+    flex-shrink: 0;
+    user-select: none;
+}
+
+/* 주사위 굴림 반투명 오버레이 (집중 연출용 어두운 스포트라이트 유지) */
+#dice-roll-overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(9, 15, 30, 0.78);
+    backdrop-filter: blur(3px);
+    border: 5px solid transparent;
+    border-radius: 19px;
+    box-sizing: border-box;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    z-index: 20;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#dice-roll-overlay.is-drink-hit {
+    border-color: #ef4444;
+    background-color: rgba(69, 10, 10, 0.84);
+    box-shadow: inset 0 0 32px rgba(239, 68, 68, 0.55);
+    animation: overlayDrinkShake 0.42s ease-in-out;
+}
+
+@keyframes overlayDrinkShake {
+    0% { transform: scale(1) translateX(0); }
+    15% { transform: scale(0.98) translateX(-5px); }
+    30% { transform: scale(0.98) translateX(5px); }
+    45% { transform: scale(0.98) translateX(-4px); }
+    60% { transform: scale(0.98) translateX(4px); }
+    75% { transform: scale(0.99) translateX(-2px); }
+    100% { transform: scale(1) translateX(0); }
+}
+
+#dice-overlay-die {
+    width: 112px;
+    height: 112px;
+    background-color: #ffffff;
+    border: 4px solid #e2e8f0;
+    border-radius: 22px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    padding: 16px;
+    gap: 6px;
+    box-sizing: border-box;
+}
+
+#dice-overlay-die.is-six {
+    background-color: #fef9c3;
+    border-color: #eab308;
+}
+
+#dice-overlay-die.is-tumbling {
+    animation: dieTumble 0.16s infinite alternate ease-in-out;
+}
+
+#dice-overlay-die.is-landed {
+    animation: diePop 0.25s ease-out;
+}
+
+@keyframes dieTumble {
+    0% { transform: rotate(-14deg) scale(0.95); }
+    100% { transform: rotate(14deg) scale(1.06); }
+}
+
+@keyframes diePop {
+    0% { transform: scale(1.24); }
+    100% { transform: scale(1); }
+}
+
+.die-pip-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.die-pip {
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background-color: #0f172a;
+}
+
+.die-pip.is-red {
+    background-color: #dc2626;
+    width: 24px;
+    height: 24px;
+}
+
+#dice-overlay-caption {
+    font-size: 1.04rem;
+    font-weight: 800;
+    color: #e2e8f0;
+}
+
+#dice-overlay-verdict {
+    min-height: 28px;
+    font-size: 1.32rem;
+    font-weight: 900;
+    color: #ffffff;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+#dice-overlay-verdict.is-drink {
+    color: #fca5a5;
+}
+
+#dice-overlay-verdict.is-reverse {
+    color: #fde047;
+}
+
+/* 3단계: 게임 종료 개인별 순위 화면 */
+#dice-result-summary {
+    text-align: center;
+    background-color: var(--bg-surface-2);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 14px;
+    font-weight: 800;
+    font-size: 1.04rem;
+    color: var(--text-primary);
+}
+
+#dice-ranking-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.dice-rank-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--bg-surface-2);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 11px 16px;
+    font-size: 0.96rem;
+}
+
+.dice-rank-row.is-top {
+    padding: 18px 20px;
+    font-size: 1.28rem;
+    font-weight: 900;
+    background-color: var(--accent-soft);
+    border: 2px solid var(--accent-border);
+}
+
+.dice-rank-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.dice-rank-num {
+    min-width: 34px;
+    font-weight: 900;
+    color: var(--tag-text);
+}
+
+.dice-rank-count {
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+#dice-result-footer {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 8px;
+}
+
+#dice-new-game-btn {
+    display: none;
+    background: var(--glow-bg);
+    color: var(--glow-text);
+    border: none;
+    padding: 11px 26px;
+    border-radius: 999px;
+    font-weight: 800;
+    box-shadow: 0 6px 18px var(--glow-shadow);
+    cursor: pointer;
+    margin: 0;
+}
+
+#dice-new-game-btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.05);
+}
