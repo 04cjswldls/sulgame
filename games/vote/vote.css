@@ -520,12 +520,18 @@
 
 .result-target-name {
     min-width: 85px;
+    max-width: 38%;
     font-weight: 800;
     color: var(--text-primary);
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    flex-shrink: 0;
 }
 
 .result-target-track {
     flex: 1;
+    min-width: 48px;
 }
 
 .result-target-count {
@@ -534,6 +540,8 @@
     font-size: 0.88rem;
     font-weight: 700;
     color: var(--text-secondary);
+    flex-shrink: 0;
+    white-space: nowrap;
 }
 
 #vote-autosleep-notice {

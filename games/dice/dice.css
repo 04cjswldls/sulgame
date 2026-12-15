@@ -593,29 +593,53 @@
     font-size: 0.96rem;
 }
 
+.dice-rank-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background-color: var(--bg-surface-2);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 11px 16px;
+    font-size: 0.96rem;
+}
+
 .dice-rank-row.is-top {
     padding: 18px 20px;
-    font-size: 1.28rem;
+    font-size: clamp(1.05rem, 3.5vw, 1.28rem);
     font-weight: 900;
     background-color: var(--accent-soft);
     border: 2px solid var(--accent-border);
 }
 
 .dice-rank-left {
+    flex: 1 1 auto;
     display: flex;
     align-items: center;
     gap: 12px;
+    min-width: 0;
+}
+
+.dice-rank-left > span:last-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
 }
 
 .dice-rank-num {
     min-width: 34px;
     font-weight: 900;
     color: var(--tag-text);
+    flex-shrink: 0;
+    white-space: nowrap;
 }
 
 .dice-rank-count {
     font-weight: 800;
     color: var(--text-primary);
+    flex-shrink: 0;
+    white-space: nowrap;
 }
 
 #dice-result-footer {
