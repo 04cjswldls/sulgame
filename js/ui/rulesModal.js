@@ -58,6 +58,8 @@ export function openGameRules(rawGameName) {
     const summaryEl = document.getElementById('rules-modal-summary');
     const listEl = document.getElementById('rules-modal-list');
     const tipEl = document.getElementById('rules-modal-tip');
+    const hostDetailsEl = document.getElementById('rules-modal-host');
+    const hostListEl = document.getElementById('rules-modal-host-list');
     if (!modal || !titleEl || !summaryEl || !listEl || !tipEl) return;
 
     const cleanName = normalizeGameName(rawGameName);
@@ -66,6 +68,12 @@ export function openGameRules(rawGameName) {
 
     const rule = getGameConfig(cleanName)?.rules || null;
     listEl.innerHTML = '';
+
+    if (hostDetailsEl && hostListEl) {
+        hostDetailsEl.open = false;
+        hostListEl.innerHTML = '';
+        hostDetailsEl.style.display = 'none';
+    }
 
     if (rule) {
         titleEl.textContent = `${cleanName} 규칙`;
@@ -82,6 +90,15 @@ export function openGameRules(rawGameName) {
             tipEl.textContent = `TIP · ${rule.tip}`;
         } else {
             tipEl.style.display = 'none';
+        }
+
+        if (hostDetailsEl && hostListEl && Array.isArray(rule.hostSteps) && rule.hostSteps.length > 0) {
+            rule.hostSteps.forEach(hostText => {
+                const li = document.createElement('li');
+                li.textContent = hostText;
+                hostListEl.appendChild(li);
+            });
+            hostDetailsEl.style.display = 'block';
         }
     } else {
         titleEl.textContent = `${cleanName || '게임'} 안내`;
@@ -124,8 +141,12 @@ export function notifySelectedGameChanged(rawNewGameName) {
 
 export function closeGameRules() {
     const modal = document.getElementById('rules-modal');
+    const hostDetailsEl = document.getElementById('rules-modal-host');
     if (modal) {
         modal.style.display = 'none';
+    }
+    if (hostDetailsEl) {
+        hostDetailsEl.open = false;
     }
     currentViewedGame = '';
     hideChangeBanner();

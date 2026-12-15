@@ -833,6 +833,52 @@ textarea::placeholder {
     line-height: 1.5;
 }
 
+#rules-modal-host {
+    display: none;
+    background-color: var(--bg-surface-2);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 0.87rem;
+    color: var(--text-secondary);
+}
+
+#rules-modal-host summary {
+    cursor: pointer;
+    font-weight: 800;
+    color: var(--text-primary);
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+}
+
+#rules-modal-host summary::-webkit-details-marker {
+    display: none;
+}
+
+#rules-modal-host summary::after {
+    content: "펼치기 ▾";
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+#rules-modal-host[open] summary::after {
+    content: "접기 ▴";
+}
+
+#rules-modal-host-list {
+    margin: 10px 0 2px;
+    padding: 10px 0 0 18px;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    line-height: 1.5;
+}
+
 #rules-modal-footer {
     display: flex;
     justify-content: flex-end;

@@ -19,7 +19,8 @@ const EASTER_EGG_CHANCE = 0.001;
 
 // 극소 확률로 등장하는 이스터 에그 닉네임 후보 (원하는 닉네임으로 수정하세요)
 const EASTER_EGG_NICKNAMES = [
-    '오필코'
+    '오필코',
+    '코치리'
 ];
 
 function pickRandom(list) {
