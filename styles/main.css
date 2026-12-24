@@ -458,7 +458,8 @@ textarea::placeholder {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
+    flex-wrap: wrap;
+    gap: 10px 12px;
     background-color: var(--bg-surface);
     color: var(--text-primary);
     border: 1px solid var(--border-subtle);
@@ -466,6 +467,13 @@ textarea::placeholder {
     border-radius: 20px;
     box-shadow: var(--shadow-card);
     flex-shrink: 0;
+}
+
+.game-top-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
 }
 
 .game-title-group {

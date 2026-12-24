@@ -28,6 +28,11 @@ export function setupGameLoader(roomCode, myNickname) {
     const gameRulesBtn = document.getElementById('game-rules-btn');
     const backToWaitingBtn = document.getElementById('back-to-waiting-btn');
     const gameContainer = document.getElementById('game-container');
+    
+    const gameRoomCode = document.getElementById('game-room-code');
+    if (gameRoomCode) {
+        gameRoomCode.textContent = `방 번호: ${roomCode}`;
+    }
 
     const stateRef = ref(db, `rooms/${roomCode}/state`);
     const selectedGameRef = ref(db, `rooms/${roomCode}/selectedGame`);
